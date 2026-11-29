@@ -7,7 +7,7 @@ export default function Loading() {
             aria-hidden="true"
             className="h-4 w-4 rounded-full border-2 border-[var(--border)] border-t-[var(--accent)] motion-safe:animate-spin"
           />
-          Loading JUPITAR STUDIO…
+          Loading JUPITAR STUDIO......
         </p>
 
         <div aria-hidden="true" className="mt-8 motion-safe:animate-pulse">

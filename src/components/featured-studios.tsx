@@ -41,7 +41,7 @@ function StudioImage({ studio }: { studio: Studio }) {
           fill
           unoptimized
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover"
+          className="studio-card-photo object-cover"
           onError={() => setFailedPath(imagePath)}
         />
       )}
@@ -142,7 +142,7 @@ export default function FeaturedStudios() {
           {studios.map((studio) => (
             <article
               key={studio._id}
-              className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)]"
+              className="studio-card flex flex-col overflow-hidden rounded-xl border border-[var(--border)]"
             >
               <StudioImage studio={studio} />
 
@@ -170,13 +170,13 @@ export default function FeaturedStudios() {
                   <p>
                     <strong>${studio.hourlyRate}</strong> / hr
                   </p>
-                  <Link
-                    href={`/studios/${studio._id}`}
-                    aria-label={`View details for ${studio.title}`}
-                    className="rounded-full bg-[#ff6845] px-4 py-2 text-sm font-semibold text-[#191919] hover:underline"
-                  >
-                    View Details
-                  </Link>
+                <Link
+                  href={`/studios/${studio._id}`}
+                  aria-label={`View details for ${studio.title}`}
+                  className="studio-card-link inline-flex min-h-11 items-center gap-2 rounded-full bg-[#ff6845] px-4 py-2 text-sm font-semibold text-[#191919] hover:bg-[#f3f2d7fb]"
+                >
+                  View Details
+                </Link>
                 </div>
               </div>
             </article>

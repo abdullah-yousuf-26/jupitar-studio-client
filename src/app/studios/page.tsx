@@ -37,7 +37,7 @@ const controlStyle =
   "min-h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--page)] px-3 text-[var(--text)]";
 
 const actionStyle =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-[#ff6845] px-5 text-sm font-semibold text-[#191919] hover:underline";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-[#ff6845] px-5 text-sm font-semibold text-[#191919] hover:bg-[#f3f2d7fb]";
 
 async function ExploreResults({ searchParams }: ExplorePageProps) {
   const params = await searchParams;
@@ -48,7 +48,9 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
 
   const query = typeof params.q === "string" ? params.q.trim() : "";
 
-  // This component runs on the Next.js server, so it can call Express directly.
+ 
+
+  
   const apiUrl = new URL(
     "/api/studios",
     process.env.API_ORIGIN || "http://localhost:5000",
@@ -164,15 +166,19 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
                 return (
                   <li
                     key={studio._id}
-                    className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)]"
+                    className="studio-card flex flex-col overflow-hidden rounded-xl border border-[var(--border)]"
+                  >
+                  <div
+                    aria-hidden="true"
+                    className="aspect-[16/10] overflow-hidden border-b border-[var(--border)]"
                   >
                     <div
-                      aria-hidden="true"
-                      className="aspect-[16/10] border-b border-[var(--border)] bg-cover bg-center"
+                      className="studio-card-photo h-full w-full bg-cover bg-center"
                       style={{
                         backgroundImage: `url(${JSON.stringify(imagePath)}), linear-gradient(135deg, #874328, #191919)`,
                       }}
                     />
+                  </div>
 
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-center justify-between gap-3 text-sm">
@@ -201,7 +207,7 @@ async function ExploreResults({ searchParams }: ExplorePageProps) {
                         <Link
                           href={`/studios/${studio._id}`}
                           aria-label={`View details for ${studio.title}`}
-                          className={actionStyle}
+                          className={`${actionStyle} studio-card-link gap-2`}
                         >
                           View Details
                         </Link>

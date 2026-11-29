@@ -133,14 +133,15 @@ export default function BookWorkspaceButton({ studioId, hourlyRate }: Props) {
 
   return (
     <>
-      <button
-        type="button"
-        disabled={busy}
-        onClick={openDialog}
-        className="mt-5 rounded-full bg-[#ff6845] px-5 py-3 font-semibold text-black disabled:opacity-60"
-      >
-        Book Workspace Now
-      </button>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={openDialog}
+          className="group mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 rounded-full bg-[#ff6845] px-5 py-3 font-semibold text-[#191919] hover:bg-[#f3f2d7fb]"
+        >
+          Book Workspace Now
+
+        </button>
 
       <dialog
         ref={dialog}

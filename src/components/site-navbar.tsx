@@ -168,7 +168,7 @@ export default function SiteNavbar() {
         <Link
           href="/register"
           onClick={closeMenus}
-          className="inline-flex min-h-11 items-center rounded-full bg-[var(--text)] px-5 text-sm font-semibold text-[var(--page)]"
+          className="inline-flex min-h-11 items-center rounded-full bg-[var(--text)] px-5 text-sm font-semibold text-[var(--page)] hover:bg-[#ff6845]"
         >
           Register
         </Link>

@@ -55,3 +55,54 @@ body {
 :root[data-theme="light"] .show-in-light {
   display: inline;
 }
+
+
+/* explore studios */
+.studio-card:focus-within {
+  border-color: var(--accent);
+}
+
+.studio-card-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.studio-card-arrow {
+  display: inline-block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 14%);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .studio-card {
+    transition:
+      transform 220ms ease-out,
+      border-color 220ms ease-out,
+      box-shadow 220ms ease-out;
+  }
+
+  .studio-card-photo {
+    transition: transform 350ms ease-out;
+  }
+
+  .studio-card-arrow {
+    transition: transform 220ms ease-out;
+  }
+
+  .studio-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .studio-card:hover .studio-card-photo {
+    transform: scale(1.05);
+  }
+
+  .studio-card:hover .studio-card-arrow {
+    transform: translateX(3px);
+  }
+}
